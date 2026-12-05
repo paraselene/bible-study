@@ -92,6 +92,7 @@ def translate_reference(reference, lang):
 
 LABELS = {
     "brand": ("The Gospel Project", "福音研經"),
+    "download_pdf": ("Download original English PDF", "下載英文原版 PDF"),
     "library": ("Lesson library", "課程目錄"),
     "library_intro": ("Read, reflect, and grow together.", "一同研讀、反思，在真道中成長。"),
     "password": ("Password", "密碼"),

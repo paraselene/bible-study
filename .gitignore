@@ -6,6 +6,8 @@ data/
 staticfiles/
 tmp/
 .DS_Store
-source/
+source/*
+!source/U*_S*_LG_ESV_*.pdf
+!source/U*_S*_DDG_ESV_*.pdf
 translation/
 lessons/assets/

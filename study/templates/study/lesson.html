@@ -7,6 +7,7 @@
     <p class="eyebrow">{{ ui.unit }} {{ unit }} <span aria-hidden="true">/</span> {{ ui.session }} {{ session }}</p>
     <h1 lang="{{ title.text_lang }}">{% include "study/text.html" with text=title %}</h1>
     <div class="guide-tabs" aria-label="{{ ui.contents }}"><a href="{% url 'lesson' lesson_id 'student' %}"{% if guide == 'student' %} aria-current="page"{% endif %}>{{ ui.student }}</a>{% if request.session.role == 'leader' %}<a href="{% url 'lesson' lesson_id 'leader' %}"{% if guide == 'leader' %} aria-current="page"{% endif %}>{{ ui.leader }}</a>{% endif %}</div>
+    {% if has_pdf %}<a class="small-button" href="{% url 'download' lesson_id guide %}">{{ ui.download_pdf }}</a>{% endif %}
     {% if fallback %}<p class="notice">{{ ui.fallback }}</p>{% endif %}
   </div>
   <div class="reading-layout">

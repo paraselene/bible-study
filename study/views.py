@@ -3,7 +3,8 @@ import secrets
 
 import re
 
-from django.http import Http404
+from django.conf import settings
+from django.http import FileResponse, Http404
 from django.middleware.csrf import rotate_token
 from django.shortcuts import redirect, render
 from django.views.decorators.cache import never_cache
@@ -62,6 +63,24 @@ def library(request):
     return render(request, "study/library.html", {"lessons": lessons})
 
 
+def original_pdf(lesson_id, guide):
+    prefix = lesson_id.upper().replace("-", "_")
+    kind = "LG" if guide == "leader" else "DDG"
+    return next((settings.BASE_DIR / "source").glob(f"{prefix}_{kind}_ESV_*.pdf"), None)
+
+
+@private
+@require_GET
+def download(request, lesson_id, guide):
+    if not permitted(request, guide):
+        return render(request, "study/denied.html", status=403)
+    load_lesson(lesson_id)
+    path = original_pdf(lesson_id, guide)
+    if path is None:
+        raise Http404
+    return FileResponse(path.open("rb"), as_attachment=True, content_type="application/pdf")
+
+
 @private
 @require_GET
 def lesson(request, lesson_id, guide):
@@ -71,4 +90,4 @@ def lesson(request, lesson_id, guide):
     sections, fallback = present_sections(data, request.study_language)
     title = display_text(data["title"], request.study_language)
     unit, session = map(int, re.findall(r"\d+", lesson_id))
-    return render(request, "study/lesson.html", {"lesson_id": lesson_id, "unit": unit, "session": session, "title": title, "guide": guide, "sections": sections, "fallback": fallback or title["fallback"]})
+    return render(request, "study/lesson.html", {"has_pdf": original_pdf(lesson_id, guide) is not None, "lesson_id": lesson_id, "unit": unit, "session": session, "title": title, "guide": guide, "sections": sections, "fallback": fallback or title["fallback"]})
