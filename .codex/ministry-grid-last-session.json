@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "unit": 27,
-  "session": 5,
-  "session_title": "Session 5: Surely Not I?",
-  "session_date": "2027-02-07",
-  "season": "2026FAL",
+  "unit": 28,
+  "session": 4,
+  "session_title": "Session 4: Peace Be with You",
+  "session_date": "2027-03-07",
+  "season": "2027WIN",
   "program": "The Gospel Project: Students",
   "files": [
-    "U27_S5_LG_ESV_2026FAL.pdf",
-    "U27_S5_DDG_ESV_2026FAL.pdf"
+    "TGP_Student_2027_Winter_LG_ESV_U28_S4.pdf",
+    "TGP_Student_2027_Winter_DDG_ESV_U28_S4.pdf"
   ],
-  "source": "https://ministrygrid.lifeway.com/#/curriculum/TGP/Students/session/91d8ef0f-436e-4285-8230-fe267fde3d62/issue/24caf65f-cc37-4426-9e92-2c4879e7f04a",
-  "last_verified_at": "2026-11-10T10:47:13.756145+00:00"
+  "source": "https://ministrygrid.lifeway.com/#/curriculum/TGP/Students/session/0b018903-d177-4cb2-94d1-5096b34d6b2b/issue/78f72c0c-1edd-4877-9bbf-b1315c0dcdea",
+  "last_verified_at": "2026-12-14T20:58:28.648842+00:00"
 }
