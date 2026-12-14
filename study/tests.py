@@ -177,6 +177,34 @@ class AccessTests(TestCase):
         self.assertContains(response, "The home Jesus preached in")
         self.assertContains(response, 'data-question="discussion-1"')
 
+    def test_original_pdf_downloads(self):
+        self.assertRedirects(self.client.get("/lessons/u28-s1/student/download/"), "/login/")
+        for role in ("disciple", "leader"):
+            self.login(role)
+            for session in range(1, 5):
+                base = f"/lessons/u28-s{session}"
+                for guide, kind in (("student", "DDG"), ("leader", "LG")):
+                    with self.subTest(role=role, session=session, guide=guide):
+                        url = f"{base}/{guide}/"
+                        if role == "disciple" and guide == "leader":
+                            self.assertEqual(self.client.get(url + "download/").status_code, 403)
+                            continue
+                        self.assert_pdf_download(url, f"TGP_Student_2027_Winter_{kind}_ESV_U28_S{session}.pdf")
+
+    def test_legacy_pdf_downloads(self):
+        self.login("leader")
+        self.assert_pdf_download("/lessons/u23-s1/student/", "U23_S1_DDG_ESV_2026SUM.pdf")
+        self.assert_pdf_download("/lessons/u23-s1/leader/", "U23_S1_LG_ESV_2026SUM.pdf")
+
+    def assert_pdf_download(self, url, filename):
+        self.assertContains(self.client.get(url), url + "download/")
+        response = self.client.get(url + "download/")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Type"], "application/pdf")
+        self.assertEqual(response["Content-Disposition"], f'attachment; filename="{filename}"')
+        path = settings.BASE_DIR / "source" / filename
+        self.assertEqual(b"".join(response.streaming_content), path.read_bytes())
+
     def test_private_source_and_asset_paths_are_not_served(self):
         self.login()
         for path in (

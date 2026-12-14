@@ -64,9 +64,14 @@ def library(request):
 
 
 def original_pdf(lesson_id, guide):
-    prefix = lesson_id.upper().replace("-", "_")
+    code = lesson_id.upper().replace("-", "_")
     kind = "LG" if guide == "leader" else "DDG"
-    return next((settings.BASE_DIR / "source").glob(f"{prefix}_{kind}_ESV_*.pdf"), None)
+    source = settings.BASE_DIR / "source"
+    for pattern in (f"{code}_{kind}_ESV_*.pdf", f"TGP_Student_*_{kind}_ESV_{code}.pdf"):
+        path = next(source.glob(pattern), None)
+        if path is not None:
+            return path
+    return None
 
 
 @private
